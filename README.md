@@ -1,13 +1,9 @@
 # FNB-UPC AIS processing
 
-Scripts that turn the raw NMEA* files of the Barcelona School of Nautical Studies AIS
-station (doi:10.34810/DATA3419) into decoded and filtered tables (doi:10.34810/DATA2026).
+Code and documentation of the pipeline that turns the raw NMEA* files of the Barcelona School of Nautical Studies AIS station (doi:10.34810/DATA3419) into the processed AIS dataset (doi:10.34810/DATA2026).
 
 ## Scope
-This repository contains the algorithms that decode the raw NMEA* dataset
-(doi:10.34810/DATA3419) and a first filtering step. It does **not** contain the processing that
-produces the database of doi:10.34810/DATA2026 as described in Table 5 of the paper (ISO
-`receiver_timestamp`, `accuracy`, `device`, `eta`, speed in knots, ...).
+This repository contains the algorithms that decode the raw NMEA* dataset (doi:10.34810/DATA3419) and a first filtering step. 
 
 | Stage | Code | Output | Units of speed and ROT |
 |---|---|---|---|
@@ -16,7 +12,7 @@ produces the database of doi:10.34810/DATA2026 as described in Table 5 of the pa
 
 ## Input format
 Hourly files `YYYYMMDDHHAIS.txt`; each line is one NMEA sentence followed by four digits
-`mmss` (minute and second of reception, local Raspberry Pi clock):
+`mmss` (minute and second of reception, local Raspberry Pi clock ):
 `!AIVDM,1,1,,B,4028jJ1vM=aTN09cHDGdgrg028B8,0*303630`
 
 ## Usage
@@ -61,5 +57,11 @@ If you use this code, please cite the raw dataset that it decodes:
 Mujal-Colilles, Anna; Fonollosa, Jordi; Vigo, Marc; Castells-Sanabra, Marcella; Llull, Toni (2026).
 *AIS NMEA raw messages from the Barcelona School of Nautical Studies (FNB-UPC)*, V1.
 CORA.Repositori de Dades de Recerca. https://doi.org/10.34810/DATA3419
+
+If you use the processed data, please also cite:
+
+Mujal-Colilles, Anna; Castells-Sanabra, Marcella; Vigo Anglada, Marc; Fonollosa, Jordi;
+Graells Turu, Francesc Xavier (2025). *AIS maritime traffic data from the Barcelona School of
+Nautical Studies (FNB-UPC)*. CORA.Repositori de Dades de Recerca. https://doi.org/10.34810/DATA2026
 
 and this repository (see `CITATION.cff`; the DOI is given by Zenodo for each release).
