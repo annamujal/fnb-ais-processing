@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it and the datasets it processes."
-title: "FNB-UPC AIS processing: decoding and filtering of raw AIS NMEA* files"
-version: 1.1.1
+message: "If you use this software, please cite the article below and the datasets it processes."
+title: "FNB-UPC AIS processing: decoding, filtering and export of raw AIS NMEA* files"
+version: 1
 authors:
   - family-names: Mujal-Colilles
     given-names: Anna
@@ -20,10 +20,23 @@ authors:
   - family-names: Llull
     given-names: Toni
 license: MIT
-repository-code: "[[GitHub URL]]"
-doi: "[[Zenodo DOI after the first release]]"
+repository-code: https://github.com/annamujal/fnb-ais-processing
+preferred-citation:
+  type: article
+  title: "Northwestern Mediterranean raw AIS dataset for maritime transport analysis"
+  authors:
+    - {family-names: Mujal-Colilles, given-names: Anna}
+    - {family-names: Uyà, given-names: Àfrica}
+    - {family-names: Cardona, given-names: Andreas}
+    - {family-names: Graells Turu, given-names: Francesc Xavier}
+    - {family-names: Castells-Sanabra, given-names: Marcella}
+    - {family-names: Fonollosa, given-names: Jordi}
+    - {family-names: Llull, given-names: Toni}
+  journal: "Scientific Data"
+  status: submitted
+  # Under review: add the article DOI here once published (doi: 10.1038/...).
 references:
-  - type: dataset
+  - type: data
     title: "AIS NMEA raw messages from the Barcelona School of Nautical Studies (FNB-UPC)"
     authors:
       - {family-names: Mujal-Colilles, given-names: Anna}
@@ -32,10 +45,10 @@ references:
       - {family-names: Castells-Sanabra, given-names: Marcella}
       - {family-names: Llull, given-names: Toni}
     year: 2026
-    version: V1
+    version: "2.0"
     publisher: {name: "CORA.Repositori de Dades de Recerca"}
     doi: 10.34810/DATA3419
-  - type: dataset
+  - type: data
     title: "AIS maritime traffic data from the Barcelona School of Nautical Studies (FNB-UPC)"
     authors:
       - {family-names: Mujal-Colilles, given-names: Anna}
@@ -44,6 +57,6 @@ references:
       - {family-names: Fonollosa, given-names: Jordi}
       - {family-names: Graells Turu, given-names: Francesc Xavier}
     year: 2025
-    version: V2
+    version: "4.0"
     publisher: {name: "CORA.Repositori de Dades de Recerca"}
     doi: 10.34810/DATA2026

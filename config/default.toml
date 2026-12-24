@@ -6,7 +6,7 @@ analysed_message_types = [1, 2, 3, 4, 5, 18, 24]
 
 # Geographic box applied to dynamic messages (preprocess step).
 # Positions outside the box are removed. The box is NOT a coastline mask.
-# Values as in the paper (Methods, filtering step A.1).
+# Values as in the article (Methods, filtering step A.1).
 [geographic_box]
 lat_min = 34.98034801
 lat_max = 44.60192492
@@ -22,3 +22,17 @@ sog = 1023      # speed over ground, 1/10 knot
 rot = -128      # rate of turn, raw AIS ROT code (Class A only)
 cog = 360       # course over ground, degrees
 hdg = 511       # true heading, degrees
+
+# Stage 3 (fnb_ais.export): format of the processed dataset (doi:10.34810/DATA2026).
+[export]
+# Time zone of the reception times built from the raw file names (YYYYMMDDHH + mmss):
+# the local time of the receiver (CET/CEST). The repeated hour in October is resolved with
+# the restart of the appended minute and second within the file (KNOWN_ISSUES.md, B1).
+input_timezone = "Europe/Andorra"
+# Time zone of receiver_timestamp in the output (CET/CEST, written with its UTC offset).
+output_timezone = "Europe/Andorra"
+# Keep sentences of the station's own transponder (!AIVDO). The article uses !AIVDM only.
+keep_aivdo = false
+# Two-day ranges without records: "json" (a JSON note, as in the deposited dataset),
+# "csv" (header only) or "skip".
+empty_ranges = "json"

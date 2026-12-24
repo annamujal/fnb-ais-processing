@@ -1,4 +1,4 @@
-"""Load the upstream pyAISm decoder and apply the two changes the datasets rely on.
+"""Load the upstream pyAISm decoder and apply the three changes the datasets rely on.
 
 `from fnb_ais.ais_backend import pyAISm` gives the upstream module (pinned commit, see
 fetch_pyaism.py) with these run-time changes; the upstream file itself is not modified:
@@ -11,6 +11,11 @@ fetch_pyaism.py) with these run-time changes; the upstream file itself is not mo
 3. Message 24 part B (any part number other than 0) of a vessel with fewer than 163 payload
    bits is rejected with a ValueError, because the position-fixing device field (bits
    162-164) is missing. Upstream would decode it as a message without that field.
+
+Two extra keys are added for the extended output of decode.py (used by stage 3, export.py);
+the rows written by rows.py do not use them: 'destination_20' (message 5, full 20-character
+destination, bits 302-421) and 'aux_to_bow', 'aux_to_stern', 'aux_to_port', 'aux_to_starboard'
+(message 24 part B of auxiliary craft, bits 132-161 read as dimensions).
 
 The path of pyAISm.py can be set with the environment variable FNB_PYAISM_PATH.
 """
@@ -52,9 +57,18 @@ def _patch(m):
         data = original_decod_data(bits)
         if data.get('type') == 5:
             data['destination'] = m.decod_str(bits[302:420])
+            # Full 20-character field, used only by the extended output (stage 3).
+            data['destination_20'] = m.decod_str(bits[302:422])
         elif data.get('type') == 24 and data['partno'] != 0 and len(bits) < 163 \
                 and not m.is_auxiliary_craft(data['mmsi']):
             raise ValueError('truncated message 24 part B (%d bits)' % len(bits))
+        elif data.get('type') == 24 and data['partno'] != 0 \
+                and m.is_auxiliary_craft(data['mmsi']):
+            # Dimension bits of an auxiliary craft, read as dimensions (as in the processed
+            # dataset); used only by the extended output (stage 3).
+            for key, a, b in (('to_bow', 132, 141), ('to_stern', 141, 150),
+                              ('to_port', 150, 156), ('to_starboard', 156, 162)):
+                data['aux_' + key] = int(bits[a:b], 2) if len(bits) >= b else None
         return data
 
     m.get_checksum = get_checksum

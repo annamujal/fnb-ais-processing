@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fnb-ais-processing"
-version = "1.1.1"
-description = "Decoding and filtering of the FNB-UPC raw AIS NMEA* files"
+version = "1"
+description = "Decoding, filtering and export of the FNB-UPC raw AIS NMEA* files"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -18,6 +18,7 @@ test = ["pytest"]
 fnb-ais-fetch-pyaism = "fnb_ais.fetch_pyaism:fetch"
 fnb-ais-decode = "fnb_ais.decode:main"
 fnb-ais-preprocess = "fnb_ais.preprocess:main"
+fnb-ais-export = "fnb_ais.export:main"
 
 [tool.setuptools]
 packages = ["fnb_ais"]
